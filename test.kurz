@@ -12,14 +12,29 @@ fetch_url(username) =
 model Values:
     username:text
     is_coding_activity_visible:bool
+    total_seconds:int
+    streak:int
+    languages:[Languages]
+
+model Languages:
+    name:text
+    total_seconds:int
+    text:text
+    percent:float
+    digital:text
+    color:text
+
+model Trust_Factor:
+    trust_level:text
+    trust_value:int
 
 model Data:
     data : Values
-
+    trust_factor: Trust_Factor
 
 id(request) = 
     # print("Request : {request}")
-    data := fetch_url("nulldonut")
+    data := fetch_url("Abdullah")
     page("<h1>{data}</h1>")
 
 routes := {
