@@ -1,22 +1,34 @@
 port :: 8080
 URL :: "https://hackatime.hackclub.com/api/v1/users/"
 
+
+
 fetch_url(username) = 
     url := "{URL}{username}/stats"
     fetch_data := fetch(url)
+    lang : [Language] = [];
     if fetch_data.status == 200:
         jso := from_json(fetch_data.text,Data)
-        print(jso)
-    "Meoww"
+        lang = jso.data.languages.where(x => x.name != "Other")
+        lang = lang.where(x => x.name != "Ignore List")
+        lang = lang.where(x => x.name != "Text")
+        lang = lang.where(x => x.total_seconds > 0)
+        print(lang.length)
+        return lang
+    return lang
+
+model Data:
+    data : Values
+    trust_factor: Trust_Factor
 
 model Values:
     username:text
     is_coding_activity_visible:bool
     total_seconds:int
     streak:int
-    languages:[Languages]
+    languages:[Language]
 
-model Languages:
+model Language:
     name:text
     total_seconds:int
     text:text
@@ -28,9 +40,13 @@ model Trust_Factor:
     trust_level:text
     trust_value:int
 
-model Data:
-    data : Values
-    trust_factor: Trust_Factor
+model FinalData:
+    name:text
+    total_time:text
+    streak:int
+    languages:int
+    top:text
+
 
 id(request) = 
     # print("Request : {request}")
