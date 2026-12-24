@@ -56,9 +56,9 @@ model FinalData:
 
 
 id(request) = 
-    # print("Request : {request}")
-    data := fetch_url("Abdullah")
-    page("<h1>{data}</h1>")
+    print("Request : {request}")
+    data := fetch_url(request.text)
+    page("<h1>Name: </h1>{data.name}<br><h1>Total Time: </h1>{data.total_time}")
 
 routes := {
     "GET /:id" = id,
