@@ -1,0 +1,18 @@
+port :: 8080
+URL :: "https://hackatime.hackclub.com/api/v1/users/nulldonut/stats"
+
+model User:
+    name: text
+    age: int
+
+id(request) = 
+    print("Request : {request}")
+    data := fetch(URL)
+    page("<h1>{data.text.data}</h1>")
+
+routes := {
+    "GET /:id" = id,
+}
+serve(port, routes,"0.0.0.0")
+hackatime_data := fetch()
+print("Sever started at: {port}")
