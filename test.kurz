@@ -1,27 +1,24 @@
 port :: 8080
 URL :: "https://hackatime.hackclub.com/api/v1/users/"
 
-
-
 fetch_url(username) = 
     url := "{URL}{username}/stats"
     fetch_data := fetch(url)
     final_d := FinalData("","",0,0,"")
+    lang := []
     if fetch_data.status == 200:
         jso := from_json(fetch_data.text,Data)
-        lang := jso.data.languages.where(x => x.name != "Other")
+        lang = jso.data.languages.where(x => x.name != "Other")
         lang = lang.where(x => x.name != "Ignore List")
         lang = lang.where(x => x.name != "Text")
-        lang = lang.where(x => x.total_seconds > 0)
+        lang = lang.where(x => x.total_seconds > 1200)
         larg_lang := lang[0] 
         final_d.name = jso.data.username
         final_d.total_time = jso.data.human_readable_total
         final_d.streak = jso.data.streak
         final_d.languages = lang.length
         final_d.top = "{larg_lang.name} ({larg_lang.text})"
-        print(final_d)
-        
-    return final_d
+    return final_d,lang
 
 model Data:
     data : Values
@@ -54,15 +51,3 @@ model FinalData:
     languages:int
     top:text
 
-
-id(request) = 
-    print("Request : {request}")
-    data := fetch_url(request.text)
-    page("<h1>Name: </h1>{data.name}<br><h1>Total Time: </h1>{data.total_time}")
-
-routes := {
-    "GET /:id" = id,
-}
-serve(port, routes,"0.0.0.0")
-hackatime_data := fetch()
-print("Sever started at: {port}")

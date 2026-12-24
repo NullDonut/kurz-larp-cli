@@ -1,12 +1,27 @@
+use "test.kurz"
+
+info,lang := fetch_url("Vimthusiast")
+shares  := {}
+for i in  0..<lang.length:
+    shares[lang[i].name] = lang[i].percent
 
 while true:
     top,middle,bottom := screen().rows("10% * 1")
     title_box := top.box("Title",border="plain")
-    text := "NullDonut"
-    title_box.middle(text.length,1).write(text)
+    title_box.middle(info.name.length,1).write(info.name)
 
     left,right := middle.columns("33% * ")
+    rightup , rightdown := right.rows("50% * ")
     left.box("Animation",border="round")
-    right.box("Stats",border="round")
+    inner := rightup.box("Stats",border="round")
+    inner.write_at(1,1,"Name:       {info.name}")
+    inner.write_at(1,2,"Total Time: {info.total_time}")
+    inner.write_at(1,3,"Streak:     {info.streak}")
+    inner.write_at(1,4,"Languages:  {info.languages}")
+    inner.write_at(1,5,"Top:        {info.top}")
+
+    rightdown.box("Chart",border="round").bars(shares)
+    
+        
     key := read_key()
     if key == "enter":break
