@@ -1,14 +1,26 @@
 port :: 8080
-URL :: "https://hackatime.hackclub.com/api/v1/users/nulldonut/stats"
+URL :: "https://hackatime.hackclub.com/api/v1/users/"
 
-model User:
-    name: text
-    age: int
+fetch_url(username) = 
+    url := "{URL}{username}/stats"
+    fetch_data := fetch(url)
+    if fetch_data.status == 200:
+        jso := from_json(fetch_data.text,Data)
+        print(jso)
+    "Meoww"
+
+model Values:
+    username:text
+    is_coding_activity_visible:bool
+
+model Data:
+    data : Values
+
 
 id(request) = 
-    print("Request : {request}")
-    data := fetch(URL)
-    page("<h1>{data.text.data}</h1>")
+    # print("Request : {request}")
+    data := fetch_url("nulldonut")
+    page("<h1>{data}</h1>")
 
 routes := {
     "GET /:id" = id,
