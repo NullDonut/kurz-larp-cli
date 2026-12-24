@@ -1,0 +1,12 @@
+
+while true:
+    top,middle,bottom := screen().rows("10% * 1")
+    title_box := top.box("Title",border="plain")
+    text := "NullDonut"
+    title_box.middle(text.length,1).write(text)
+
+    left,right := middle.columns("33% * ")
+    left.box("Animation",border="round")
+    right.box("Stats",border="round")
+    key := read_key()
+    if key == "enter":break
