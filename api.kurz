@@ -1,0 +1,35 @@
+model Today:
+    data : TodayData
+model TodayData:
+    grand_total : Total
+model Total:
+    text:text
+
+ask_key() =
+    typed := ""
+    while true:
+        screen().dialog("API Key",50,3).input(typed,secret=true)
+        key := read_key()
+        if key=="enter":break
+        if key=="escape":return ""
+        typed = edit(typed,key)
+    typed
+
+fetch_today(api_key:text) = 
+    url := "https://hackatime.hackclub.com/api/hackatime/v1/users/current/statusbar/today"
+    res := fetch(url,{Authorization = "Bearer {api_key}"})
+    if res.status == 200:
+        from_json(res.text,Today).data.grand_total.text
+    else:
+        "Login failed ({res.status})"
+
+key_file() =
+    ".hackatime_key"
+
+save_key(api_key : text) =
+    path := key_file()
+    write(path,"")
+    run_program(["chmod","600","{path}"])
+    write(path,api_key)
+
+load_key() = read(key_file(),"").trim()

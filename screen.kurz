@@ -1,4 +1,5 @@
 use "test.kurz"
+use "api.kurz"
 
 info,totals := fetch_url("nulldonut")
 shares  := {}
@@ -26,7 +27,6 @@ while true:
     inner.write_at(1,3,"Streak:     {info.streak}")
     inner.write_at(1,4,"Languages:  {info.languages}")
     inner.write_at(1,5,"Top:        {info.top}")
-
     chart_box := rightdown.box("Chart",border="round")
     if chart.length > 0:
         chart_box.bars(chart)
@@ -43,6 +43,15 @@ while true:
             read_key(0.01)
             info,totals = fetch_url(username)
             chart = make_chart(totals)
+    if key=="p":
+        api_key := ask_key()
+        if api_key != "":
+            today := fetch_today(api_key)
+            if not today.starts_with("Login failed"):
+                save_key(api_key)
+                inner.write_at(1,6,"Today : {today}")
+
+        
 
 animate(area:Area,step:int,chart:{text:float}) = 
     upper,legend,wave := area.rows("* 1 6")
