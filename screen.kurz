@@ -3,19 +3,26 @@ use "test.kurz"
 info,totals := fetch_url("nulldonut")
 shares  := {}
 
-chart : {text:float} = {}
-for name in totals.keys().sort(-totals[it])[..<min(8,totals.length)]:
-    chart[name] = round(totals[name] / 360) / 10
+make_chart(totals: {text:int}) = 
+    chart : {text:float} = {}
+    for name in totals.keys().sort(-totals[it])[..<min(8,totals.length)]:
+        chart[name] = round(totals[name] / 360) / 10
+    chart
 
+chart := make_chart(totals)
 while true:
-    top,middle,bottom := screen().rows("10% * 1")
-    title_box := top.box("Title",border="plain")
-    title_box.middle(info.name.length,1).write(info.name)
+    top,middle,bottom := screen().rows("3 * 1")
+    top.box(border="round",look="cyan").write(info.name,"bold cyan",align="center")
 
-    left,right := middle.columns("33% * ")
-    rightup , rightdown := right.rows("50% * ")
-    left.box("Animation",border="round")
-    inner := rightup.box("Stats",border="round")
+    left,right := middle.columns("30% * ",gap=1)
+    rightup , rightdown := right.rows("9 * ")
+
+    flame := left.box("Streak",border="round",look="yellow").middle(10,7)
+    art := ["   ( )","  (  )"," (  ()  )","  \\___/"]
+    for i,line in art: flame.write_at(0,i,line,"bold yellow")
+    flame.write_at(0,5,"{info.streak} days","bold")
+
+    inner := rightup.box("Stats",border="round",look="cyan").shrink(2,1)
     inner.write_at(1,1,"Name:       {info.name}")
     inner.write_at(1,2,"Total Time: {info.total_time}")
     inner.write_at(1,3,"Streak:     {info.streak}")
@@ -26,6 +33,11 @@ while true:
     if chart.length > 0:
         chart_box.bars(chart)
 
-        
+    bottom.key_help({"/" = "Search",q = "quit"}) 
     key := read_key()
     if key == "enter" or key=="q":break
+    if key=="/":
+        username := ask_text("Username")
+        if username != "":
+            info,totals = fetch_url(username)
+            chart = make_chart(totals)
