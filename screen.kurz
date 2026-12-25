@@ -57,12 +57,14 @@ animate(area:Area,step:int,chart:{text:float}) =
     upper,legend,wave := area.rows("* 1 6")
     looks := ["yellow","cyan","green","magenta"]
     names := chart.keys()[..<min(4,chart.length)]
+    val := chart.values().sum()
     canvas := upper.drawing(100,100)
     canvas.circle(50,50,5,"bold red")
     for i,name in names:
         radius := 15+i *10
         canvas.circle(50,50,radius,"#555555")
-        angle := step * 0.2 / (i+1) + i*2
+        angle_step := (chart[name] * 5) / val
+        angle := step * 0.2 * angle_step/ (i+1) + i*2
         canvas.circle(50+radius * cos(angle),50+radius*sin(angle),3,looks[i])
         column:=0
         for i,name in names:
