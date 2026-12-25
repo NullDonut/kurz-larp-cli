@@ -55,4 +55,6 @@ animate(area:Area,step:int,chart:{text:float}) =
         column:=0
         for i,name in names:
             column = legend.write_at(column,0,"{name} ",looks[i])
+            heights_mew := (0..<wave.width).map(2.2 + sin(step * 0.4 + it * 0.5) + sin(step * 0.23 + it * 0.21))
+            wave.small_bars(heights_mew,"green",top=4.2)
 
