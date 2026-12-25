@@ -18,7 +18,7 @@ fetch_url(username) =
         final_d.languages = totals.length
         if totals.length > 0:
             besy:= totals.keys().sort(-totals[it])[0]
-            final_d.top = "{besy} ({besy})"
+            final_d.top = "{besy} ({totals[besy]//3600}h {(totals[besy] % 3600 // 60)}m)"
     return final_d,totals
 
 model Data:

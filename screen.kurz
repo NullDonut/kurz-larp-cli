@@ -28,4 +28,4 @@ while true:
 
         
     key := read_key()
-    if key == "enter":break
+    if key == "enter" or key=="q":break
