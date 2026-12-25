@@ -10,6 +10,7 @@ make_chart(totals: {text:int}) =
     chart
 
 chart := make_chart(totals)
+step:=0
 while true:
     top,middle,bottom := screen().rows("3 * 1")
     top.box(border="round",look="cyan").write(info.name,"bold cyan",align="center")
@@ -17,10 +18,7 @@ while true:
     left,right := middle.columns("30% * ",gap=1)
     rightup , rightdown := right.rows("9 * ")
 
-    flame := left.box("Streak",border="round",look="yellow").middle(10,7)
-    art := ["   ( )","  (  )"," (  ()  )","  \\___/"]
-    for i,line in art: flame.write_at(0,i,line,"bold yellow")
-    flame.write_at(0,5,"{info.streak} days","bold")
+    animate(left.box("Orbit",border="round",look="yellow"),step,chart)
 
     inner := rightup.box("Stats",border="round",look="cyan").shrink(2,1)
     inner.write_at(1,1,"Name:       {info.name}")
@@ -34,10 +32,27 @@ while true:
         chart_box.bars(chart)
 
     bottom.key_help({"/" = "Search",q = "quit"}) 
-    key := read_key()
+    key := read_key(0.1)
+    step++
     if key == "enter" or key=="q":break
     if key=="/":
         username := ask_text("Username")
         if username != "":
             info,totals = fetch_url(username)
             chart = make_chart(totals)
+
+animate(area:Area,step:int,chart:{text:float}) = 
+    upper,legend,wave := area.rows("* 1 6")
+    looks := ["yellow","cyan","green","magenta"]
+    names := chart.keys()[..<min(4,chart.length)]
+    canvas := upper.drawing(100,100)
+    canvas.circle(50,50,5,"bold red")
+    for i,name in names:
+        radius := 15+i *10
+        canvas.circle(50,50,radius,"#555555")
+        angle := step * 0.2 / (i+1) + i*2
+        canvas.circle(50+radius * cos(angle),50+radius*sin(angle),3,looks[i])
+        column:=0
+        for i,name in names:
+            column = legend.write_at(column,0,"{name} ",looks[i])
+
