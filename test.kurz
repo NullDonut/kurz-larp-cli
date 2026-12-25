@@ -4,21 +4,22 @@ URL :: "https://hackatime.hackclub.com/api/v1/users/"
 fetch_url(username) = 
     url := "{URL}{username}/stats"
     fetch_data := fetch(url)
-    final_d := FinalData("","",0,0,"")
-    lang := []
+    final_d := FinalData("Could not load user","",0,0,"none")
+    totals : {text : int} = {}
     if fetch_data.status == 200:
         jso := from_json(fetch_data.text,Data)
-        lang = jso.data.languages.where(x => x.name != "Other")
-        lang = lang.where(x => x.name != "Ignore List")
-        lang = lang.where(x => x.name != "Text")
-        lang = lang.where(x => x.total_seconds > 1200)
-        larg_lang := lang[0] 
+        for l in jso.data.languages:
+            if l.name not in ["Other","Text","Ignore List"] and l.total_seconds>0:
+                totals[l.name] += l.total_seconds
+            
         final_d.name = jso.data.username
         final_d.total_time = jso.data.human_readable_total
         final_d.streak = jso.data.streak
-        final_d.languages = lang.length
-        final_d.top = "{larg_lang.name} ({larg_lang.text})"
-    return final_d,lang
+        final_d.languages = totals.length
+        if totals.length > 0:
+            besy:= totals.keys().sort(-totals[it])[0]
+            final_d.top = "{besy} ({besy})"
+    return final_d,totals
 
 model Data:
     data : Values

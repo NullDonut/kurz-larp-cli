@@ -1,9 +1,11 @@
 use "test.kurz"
 
-info,lang := fetch_url("Vimthusiast")
+info,totals := fetch_url("nulldonut")
 shares  := {}
-for i in  0..<lang.length:
-    shares[lang[i].name] = lang[i].percent
+
+chart : {text:float} = {}
+for name in totals.keys().sort(-totals[it])[..<min(8,totals.length)]:
+    chart[name] = round(totals[name] / 360) / 10
 
 while true:
     top,middle,bottom := screen().rows("10% * 1")
@@ -20,8 +22,10 @@ while true:
     inner.write_at(1,4,"Languages:  {info.languages}")
     inner.write_at(1,5,"Top:        {info.top}")
 
-    rightdown.box("Chart",border="round").bars(shares)
-    
+    chart_box := rightdown.box("Chart",border="round")
+    if chart.length > 0:
+        chart_box.bars(chart)
+
         
     key := read_key()
     if key == "enter":break
