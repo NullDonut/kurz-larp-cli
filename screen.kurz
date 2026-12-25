@@ -38,6 +38,9 @@ while true:
     if key=="/":
         username := ask_text("Username")
         if username != "":
+            bottom.clear()
+            bottom.write("Loading {username}...","bold yellow")
+            read_key(0.01)
             info,totals = fetch_url(username)
             chart = make_chart(totals)
 
