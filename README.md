@@ -1,6 +1,9 @@
 # Kurz Larp CLI
 A hackatime TUI made in [kurz](https://github.com/kurz-lang).At its current status one can search via their hackatime username (EXACT).
 
+## Preview
+<video src="preview.mp4" controls="controls" style="max-width: 730px;">
+</video>
 
 ## Features
 - Made in kurz btw
@@ -11,3 +14,7 @@ A hackatime TUI made in [kurz](https://github.com/kurz-lang).At its current stat
 
 1. Using releases (in releases there are raw binaries that can be installed and used)
 2. Using automatic installation scripts 
+
+## TBD (Future)
+- Add a proper API and @me handling (api dialog is there but glitchy)
+- Improve the UI ig.
