@@ -2,13 +2,16 @@
 A hackatime TUI made in [kurz](https://github.com/kurz-lang).At its current status one can search via their hackatime username (EXACT).
 
 ## Preview
-<video src="preview.mp4" controls="controls" style="max-width: 730px;">
-</video>
+- [Preview vid](preview.mp4)
+- Images
+<img src="one.png" alt="Image not loaded" width="300">
+<img src="two.png" alt="Image not loaded" width="300">
 
 ## Features
 - Made in kurz btw
 - The planet speed depend upon the comparetive coding you have done in that language. i.e. if you code in python more the planet speed will be high.
 - Please give me feedback (i am still a beginner and learning)
+- Adapts to the terminal theme you have set.
 
 ## Installation
 
