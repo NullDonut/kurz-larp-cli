@@ -33,8 +33,8 @@ Not sure which one you need? Run `uname -m`. `x86_64` means the first script, `a
 
 If you'd rather read the script before running it:
 ```bash
-git clone https://github.com/Nulldonut/kurztime.git
-cd tm
+git clone https://github.com/Nulldonut/kurz-larp-cli.git
+cd kurz-larp-cli
 less install/linux-x86_64.sh
 sh install/linux-x86_64.sh
 ```
